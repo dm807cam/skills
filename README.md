@@ -15,4 +15,4 @@ Skills that expect tools to be available (browser, subagents). They stop if a to
 
 | Skill | What it does |
 | --- | --- |
-| [opportunity](agentic/opportunity/SKILL.md) | Searches the web in a browser for opportunities or answers within a frame, stress-tests them against a second agent using the grilling skill until both converge, and returns a sourced list plus a decision tree. |
+| [research](agentic/research/SKILL.md) | Searches the web in a browser for opportunities or answers within a frame, stress-tests them against a second agent using the grilling skill until both converge, and returns a sourced list plus a decision tree. |
