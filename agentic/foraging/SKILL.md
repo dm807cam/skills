@@ -1,5 +1,5 @@
 ---
-name: research
+name: foraging
 description: Search the web in a browser for opportunities or answers within the user's frame, stress-test them against a second agent until both converge, and return a sourced list plus a decision tree. Use when the user wants options, opportunities or researched answers.
 ---
 
