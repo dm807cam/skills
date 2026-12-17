@@ -7,6 +7,8 @@ Turn raw input into cards: one markdown file per thought, stored in a git repo. 
 
 Ask like the `grilling` skill: AskUserQuestion, one short question per dialog, no scrolling. Ask only what is needed.
 
+Reply in the language the user writes in. Write card content (`title`, `thought`, `derivation`) in that same language, never translated. Template keys and status values stay English.
+
 ## Rules
 
 - Save nothing the user has not seen and confirmed.
@@ -18,39 +20,39 @@ Ask like the `grilling` skill: AskUserQuestion, one short question per dialog, n
 ## Process
 
 1. **Split.** Identify the distinct thoughts. Show the split in one dialog; the user can merge, separate or drop. A single thought skips this step.
-2. **Smooth.** Per thought, draft `titel` (a short statement) and `gedanke` (1-3 sentences). Ask only about unclear or incoherent parts, then have the user confirm the draft.
+2. **Smooth.** Per thought, draft `title` (a short statement) and `thought` (1-3 sentences). Ask only about unclear or incoherent parts, then have the user confirm the draft.
 3. **Source.** If the input names a source, do NOT ask; look it up. Otherwise ask: own thought, external source, or unclear.
 4. **Reference.** Find the real source and fill every field. Several or uncertain matches: show them as choices. Not found: ask. Never guess.
-5. **Check.** Read the full text and set `status`. Paywall, abstract only or unreachable is `nicht prüfbar`, never a guess.
-6. **Store.** Repo: use the one the chat clearly names, otherwise ask which. Write `cards/<titel-lowercase-hyphenated>.md`, commit, push. Name collision: ask.
+5. **Check.** Read the full text and set `status`. Paywall, abstract only or unreachable is `not checkable`, never a guess.
+6. **Store.** Repo: use the one the chat clearly names, otherwise ask which. Write `cards/<title-lowercase-hyphenated>.md`, commit, push. Name collision: ask.
 
 ## Template
 
 ```yaml
-titel: ""
-erfasst: ""          # date
-gedanke: ""          # confirmed wording
-quelle:
-  herkunft: eigen    # eigen | fremd | unklar
-  referenz:          # fremd only
-    autoren: ""
-    jahr: ""
-    titel: ""
-    erschienen_in: ""  # journal or publisher
-    doi: ""            # full link; books: isbn instead
+title: ""
+captured: ""         # date
+thought: ""          # confirmed wording
+source:
+  origin: own        # own | external | unclear
+  reference:         # external only
+    authors: ""
+    year: ""
+    title: ""
+    published_in: "" # journal or publisher
+    doi: ""          # full link; books: isbn instead
     isbn: ""
-    link: ""           # persistent link
-prüfung:             # fremd only
-  status: ""         # verifiziert | abgeleitet | nicht verifiziert | nicht prüfbar
-  geprüft_am: ""
-  herleitung: ""     # abgeleitet only: one sentence, which passage it follows from
+    link: ""         # persistent link
+check:               # external only
+  status: ""         # verified | derived | not verified | not checkable
+  checked_on: ""
+  derivation: ""     # derived only: one sentence, which passage it follows from
 ```
 
-Render: frontmatter holds `erfasst`, `quelle`, `prüfung`; the body is `# <titel>` followed by `gedanke`. Omit empty fields.
+Render: frontmatter holds `captured`, `source`, `check`; the body is `# <title>` followed by `thought`. Omit empty fields.
 
 ## Status
 
-- `verifiziert`: stated explicitly in the fully read text.
-- `abgeleitet`: not stated, but follows from the fully read text. The user confirms the `herleitung`.
-- `nicht verifiziert`: the text does not support it or contradicts it.
-- `nicht prüfbar`: full text not accessible.
+- `verified`: stated explicitly in the fully read text.
+- `derived`: not stated, but follows from the fully read text. The user confirms the `derivation`.
+- `not verified`: the text does not support it or contradicts it.
+- `not checkable`: full text not accessible.
