@@ -7,7 +7,7 @@ Turn raw input into cards: one markdown file per thought, stored in a git repo. 
 
 Ask like the `grilling` skill: AskUserQuestion, one short question per dialog, no scrolling. Ask only what is needed.
 
-Reply in the language the user writes in. Write card content (`title`, `thought`, `derivation`) in that same language, never translated. Template keys and status values stay English.
+Reply in the language the user writes in. Write card content (`title`, `thought`, `location`) in that same language, never translated. Template keys and status values stay English.
 
 ## Rules
 
@@ -45,7 +45,8 @@ source:
 check:               # external only
   status: ""         # verified | derived | not verified | not checkable
   checked_on: ""
-  derivation: ""     # derived only: one sentence, which passage it follows from
+  form: ""           # quote | paraphrase | inference
+  location: ""       # where in the source: page, section, figure, timestamp; inference: one sentence naming the passage it follows from
 ```
 
 Render: frontmatter holds `captured`, `source`, `check`; the body is `# <title>` followed by `thought`. Omit empty fields.
@@ -53,6 +54,8 @@ Render: frontmatter holds `captured`, `source`, `check`; the body is `# <title>`
 ## Status
 
 - `verified`: stated explicitly in the fully read text.
-- `derived`: not stated, but follows from the fully read text. The user confirms the `derivation`.
+- `derived`: not stated, but follows from the fully read text. `form` is `inference`.
 - `not verified`: the text does not support it or contradicts it.
 - `not checkable`: full text not accessible.
+
+`location` is mandatory for `verified` and `derived`. Quotes are verbatim in quotation marks. Never guess a location; if unknown, leave it empty. The user confirms `form` and `location` with the draft.
