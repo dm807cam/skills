@@ -18,7 +18,8 @@ The point of this skill is the *process*, not just the image. A picture conjured
 1. **Load the computer-use skill** (`anthropic-skills:computer-use`) and follow it to get access to the user's desktop. Everything below happens through screenshots, clicks, drags and key presses in the painting app.
 2. **Pick the style.** Styles live in `styles/`, one file each (`_TEMPLATE.md` is not a style). Read the one the user names, or the closest match. If they name none, list the available styles in one line and use the first one if they don't choose. Read the style file fully before touching the canvas; it changes tool choice, palette setup, layer plan and the stopping test.
 3. **Pick the app.** Use whatever painting app the user already has open or names. If none is open, look for an installed one. `references/apps.md` has notes on the common apps (which tools behave like real paint, where the layers, palette and brushes live). Installing software or downloading anything needs the user's yes first.
-4. **Agree the subject.** If the user gave a subject, go. If not, ask one short question (subject and mood). A reference image is welcome but, as most realist painters say, it is a guide, not a blueprint. Open references in the app's reference panel or a separate window, never inside the painting.
+4. **Agree the subject.** If the user gave a subject, go. If not, ask one short question (subject and mood).
+5. **Get references, make studies.** Painting from imagination is the hardest way to paint, and the masters rarely did it. Find references for everything that has to look real: faces, hands, fabric, light. Use what the user gives you, or search for photos and public-domain paintings. For a complex subject (several figures, a narrative scene), first paint small studies of the hard parts (a head, a hand, a fold of drapery) on a separate canvas, then the composition. A reference is a guide, not a blueprint. Open references in the app's reference panel or a separate window, never inside the painting.
 
 ## The studio rules
 
@@ -42,6 +43,17 @@ Computer use gives you a mouse, not a stylus, so expressiveness has to come from
 - **Reload the brush.** Pick a new colour from your mixing area every few strokes, with small shifts in hue and value, the way a painter dips into slightly different parts of a pool. Flat, single-colour areas look dead.
 - **Work from big to small.** Big brush first, smaller brushes only once the big shapes are right. Switching to a liner early is the most common way a painting goes stiff.
 - **Zoom with intent.** Paint masses at "fit to screen" so you see the whole; zoom in only for edges and details, and zoom back out after every few strokes.
+- **Don't ration strokes.** A finished realist painting has thousands of strokes, and an eye alone takes dozens. Each stroke costs you an action, which makes it tempting to cover everything with the big brush and stop early. That is the most common reason a painting stays crude. Budget the time and spend most of it at the focal point.
+- **Small brushes for small things.** Eyes, fingers, lips, highlights and edges at the focal point get a small brush and a zoomed-in view. If you catch yourself painting a face with the brush you used for the background, switch.
+
+## Measuring the drawing
+
+Drawing errors ruin realism faster than anything else, and placing a mark exactly where you mean is hard from screenshots. The masters measured too (grids, plumb lines, cartoons transferred to the panel), so:
+
+- Turn on the app's view-only grid or guides and use the same grid in your head on the reference. Locate key points (eye line, centre line, chin, shoulder) by grid cell.
+- Compare proportions, not absolute positions: head height against width, eye spacing against eye width, the angle from ear to chin.
+- Check the drawing after the drawing pass and after every pass that changes shapes. Fix errors by painting over them in the next pass.
+- Grids and guides are views, never painted into the picture. Never trace or overlay the reference on the painting.
 
 ## The painting process
 
@@ -56,7 +68,7 @@ The style file sets the specifics. The general arc, which nearly every represent
 7. **Details and accents.** The smallest marks last: highlights, darkest darks, crisp lines, a few expressive flourishes. Concentrate detail where you want the eye to go.
 8. **Unify and sign.** Any final glazes that tie the picture together, then a modest signature on its own layer.
 
-There is no fixed number of layers. Add as many passes as the painting needs.
+There is no fixed number of layers. Add as many passes as the painting needs. As a rough guide, four passes give a sketch; a finished realist painting usually takes ten or more.
 
 ## Step back after every pass
 

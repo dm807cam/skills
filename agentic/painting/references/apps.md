@@ -28,6 +28,14 @@ Apps that simulate real wet paint (Rebelle, ArtRage, Corel Painter) give the mos
 - Saving: File > Save Incremental Version keeps every version.
 - `E` toggles eraser mode on the current brush. Avoid it, and check the brush isn't in eraser mode if strokes suddenly remove paint.
 
+## MyPaint (free, open source, Windows/Linux)
+
+- Since version 2.0, colours can mix like real pigment (spectral blending): use a **Pigment** layer and keep the brush's **Pigment** setting on. Blue and yellow then make green, not grey.
+- Large set of natural brushes (bristle, knife, charcoal, blending). Smudge settings let paint drag colour from the canvas.
+- Paint doesn't stay wet or dry, so there's no wet-on-wet flow; layers and colour variation do that work.
+- Brushes can be switched into eraser mode. Avoid it, and check if strokes suddenly remove paint.
+- Infinite canvas by default: set a frame or fixed document size first, so the picture has edges.
+
 ## Corel Painter
 
 - Rich natural-media brushes, including acrylics, palette knives, impasto. Impasto adds visible paint thickness.
