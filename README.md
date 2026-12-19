@@ -16,3 +16,4 @@ Skills that expect tools to be available (browser, subagents). They stop if a to
 | Skill | What it does |
 | --- | --- |
 | [foraging](agentic/foraging/SKILL.md) | Searches the web in a browser for opportunities or answers within a frame, stress-tests them against a second agent using the grilling skill until both converge, and returns a sourced list plus a decision tree. |
+| [painting](agentic/painting/SKILL.md) | Paints like a real artist by operating a painting app through computer use: stroke by stroke, layer upon layer, never deleting anything, until the painting passes its critique. Styles live in separate files under `styles/` (first: expressive acrylic realism). |
