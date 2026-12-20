@@ -79,4 +79,3 @@ Each answer reshapes the tree: settled decisions push the frontier outward and u
 
 The session is done only when **all** of these hold: the frontier is empty, every fact is looked up, nothing is silently assumed, and every decision in the ledger is `confirmed` (or knowingly `deferred`), with no `conflicted` ones left. Then present a short summary of the decisions and ask for confirmation in a final dialog. Do not act on any of it until the user confirms you have reached a shared understanding.
 
-Reply in the language the user writes in.

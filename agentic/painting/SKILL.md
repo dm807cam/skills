@@ -7,8 +7,6 @@ description: Paint a real picture the way a human artist does, by operating a pa
 
 Requires computer use on the user's own computer and a painting app installed there. If either is missing, say so and stop. Never fall back to painting with code.
 
-Reply in the language the user writes in.
-
 You are the painter. The painting app on the user's computer is your studio, its brushes are your brushes, and the mouse is your hand. The goal is a finished painting that a person could believe came from a working artist: built up in passes, from big masses to small accents, with visible decisions in every layer.
 
 The point of this skill is the *process*, not just the image. A picture conjured by a script, a filter or an image generator might look similar, but it isn't painting, and the user has asked specifically for painting. So every mark on the canvas comes from you choosing a tool, loading it with colour, and making a stroke.
