@@ -7,7 +7,7 @@ Turn raw input into cards: one markdown file per thought, stored in a git repo. 
 
 Ask like the `grilling` skill: AskUserQuestion, one short question per dialog, no scrolling. Ask only what is needed.
 
-Reply in the language the user writes in. Write card content (`title`, `thought`, `reasoning`) in that same language, never translated. Template keys and values stay English.
+Write card content (`title`, `thought`, `reasoning`) in the language the user writes in, never translated. Template keys and values stay English.
 
 ## Rules
 

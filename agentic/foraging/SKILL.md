@@ -5,8 +5,6 @@ description: Search the web in a browser for opportunities or answers within the
 
 Requires a browser tool and the ability to start a second agent with a fresh context. If either is missing, say so and stop.
 
-Reply in the language the user writes in.
-
 ## Frame
 
 State the frame in one line: what is sought, for whom, constraints, time window. If it is unclear, ask in `grilling` style; otherwise do NOT interview.
