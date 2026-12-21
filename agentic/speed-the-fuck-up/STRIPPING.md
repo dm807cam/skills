@@ -4,7 +4,7 @@ Pick by the profile, biggest expected gain first. Each entry is one ratchet clic
 
 ## Structure
 
-- **Merge services into one process.** Replace an HTTP, gRPC or queue hop between your own services with a direct function call. Removes serialisation, network latency and a failure point.
+- **Merge services into one process.** Replace an HTTP, gRPC or queue hop between your own services with a direct function call. Removes serialisation, network latency and a failure point. A service may have been separate for a reason (its own GPU, memory isolation, independent scaling), so after this click re-measure throughput and peak memory under load as well.
 - **Inline single-implementation abstractions.** An interface, factory, plugin system or adapter with one implementation becomes that implementation.
 - **Collapse layers.** Controller → service → repository → client chains that only pass data along become one function.
 - **Delete what the goal doesn't need.** Unused endpoints, feature flags that are always on or off, dead config, unused dependencies, compatibility code for versions nobody runs.
@@ -13,7 +13,7 @@ Pick by the profile, biggest expected gain first. Each entry is one ratchet clic
 
 ## Model calls (usually the biggest share of time and cost)
 
-- **Fewer calls.** Merge chained prompts that could be one call; drop calls whose output barely changes the result (check with the full eval).
+- **Fewer calls.** Merge chained prompts that could be one call; drop calls whose output barely changes the result.
 - **Parallel calls.** Independent calls run at the same time instead of in sequence.
 - **Smaller or faster model** for steps the eval shows it can handle; keep the strong model where quality needs it.
 - **Shorter prompts.** Cut repeated instructions, unused context and oversized few-shot examples; trim retrieved context to what is used.
@@ -28,7 +28,3 @@ Pick by the profile, biggest expected gain first. Each entry is one ratchet clic
 - **Vectorise** Python loops over arrays; move remaining hot loops to compiled code only if the profile still shows them.
 - **Async I/O** for code that waits on network or disk.
 - **Faster cold start**: lazy imports of heavy, rarely used modules; a smaller container image.
-
-## After each click
-
-Run the fast eval subset (full set for model, prompt and caching changes), compare with the noise band per category, measure the gain, then commit or revert and log it.
