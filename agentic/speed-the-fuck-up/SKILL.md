@@ -19,11 +19,11 @@ Modules, microservices and layers were built so humans could manage code. With A
 3. **Profile.** Measure where time and money go on the eval inputs: per component, per hop, per model call.
    Done when: `speedup/map.md` lists the top hotspots with their share of total time and cost.
 4. **Strip, one ratchet click at a time.** Take the change with the biggest expected gain from the profile, using [`STRIPPING.md`](STRIPPING.md). Make only that change. Run the fast eval subset; every fifth click and after any model or prompt change, run the full set.
-   Done when: the click is committed with its numbers in `speedup/log.md` (quality within the noise band and a measured gain), or reverted with the reason logged.
+   Done when: the click is committed with its numbers in `speedup/log.md` (quality within the noise band and a measured gain), or reverted with the reason logged. Log every click with the fields of the report's click table ([`templates/report.md`](templates/report.md)), so the report is built from the log.
 5. **Repeat** from step 3, with a fresh profile after every few clicks, since hotspots move.
    Done when: the user's target is reached, or three clicks in a row brought less than a 5 % gain each.
 6. **Final check and report.** Run the full eval set and the held-out part on the final version, several times.
-   Done when: both are within the baseline's noise band, and the user has `speedup/report.md`: a before/after table (quality, latency, throughput, cold start, memory, cost, lines of code, services, dependencies), the biggest clicks, and anything that was traded off.
+   Done when: both are within the baseline's noise band, and the user has `speedup/report.md` filled from [`templates/report.md`](templates/report.md), with every section and every kept and reverted click in it, and every number measured.
 
 ## Rules
 
